@@ -1,0 +1,97 @@
+{
+  "name": "eye-break",
+  "displayName": "Eye Break",
+  "publisher": "BuddyTools",
+  "description": "Context-aware eye care, stretch, and meditation breaks for developers inside VS Code.",
+  "version": "0.0.1",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Education",
+    "Themes",
+    "Other"
+  ],
+  "keywords": [
+    "eye care",
+    "break reminder",
+    "pomodoro",
+    "focus",
+    "developer health",
+    "stretch",
+    "meditation",
+    "productivity"
+  ],
+  "activationEvents": [
+    "*"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "eye-break.startExercises",
+        "title": "Eye Break: Start Break"
+      }
+    ],
+    "configuration": {
+      "title": "Eye Break",
+      "properties": {
+        "eyeBreak.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable Eye Break timers"
+        },
+        "eyeBreak.focusMinutes": {
+          "type": "number",
+          "default": 25,
+          "minimum": 1,
+          "description": "Focus session duration in minutes"
+        },
+        "eyeBreak.exerciseSeconds": {
+          "type": "number",
+          "default": 10,
+          "minimum": 5,
+          "description": "Duration of each eye exercise (seconds)"
+        },
+        "eyeBreak.stretchSeconds": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "description": "Stretch break duration (seconds)"
+        },
+        "eyeBreak.meditateSeconds": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "description": "Meditation break duration (seconds)"
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ypranay3232/eye-break"
+  },
+  "bugs": {
+    "url": "https://github.com/ypranay3232/eye-break/issues"
+  },
+  "homepage": "https://github.com/ypranay3232/eye-break",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript": "^5.9.3",
+    "eslint": "^9.39.2",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
